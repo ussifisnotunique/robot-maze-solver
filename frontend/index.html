@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot Maze Solver</title>
+  <link rel="icon" type="image/png" sizes="40x40" href="/assets/images/robot_e.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/world.js"></script>
+  <script defer src="/drawing.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <section class="world-panel" aria-labelledby="world-title">
+      <div class="panel-heading">
+        <div class="world-title"><h2 id="world-title">World</h2><span id="dimensions" class="badge"></span></div>
+        <div class="map-views" role="group" aria-label="Map view">
+          <button data-view="world" aria-pressed="true">World</button>
+          <button data-view="cost" aria-pressed="false">Minimum path cost</button>
+          <button data-view="path" aria-pressed="false">Path reconstruction</button>
+        </div>
+      </div>
+      <p class="hint" id="view-hint"></p>
+      <label class="trace-control" id="trace-control" hidden>
+        Trace from start <strong id="trace-value">0 / 0</strong>
+        <input id="trace" type="range" min="0" max="0" step="0.01" value="0" disabled>
+        <button id="trace-play" type="button" disabled>Play trace</button>
+      </label>
+      <div class="canvas-wrap"><canvas id="world" aria-label="Editable maze world"></canvas></div>
+    </section>
+    <div class="sidebar">
+    <section class="card editor-panel">
+      <h2>World controls</h2>
+      <div class="toolbar">
+        <label>Draw tool
+          <select id="tool">
+            <option value="wall">Walls</option>
+            <option value="start">Robot start</option>
+            <option value="goal">Goal flag</option>
+            <option value="gravel">Gravel</option>
+          </select>
+        </label>
+        <label>Facing
+          <select id="heading">
+            <option value="E">East</option><option value="N">North</option>
+            <option value="W">West</option><option value="S">South</option>
+          </select>
+        </label>
+        <label>Columns <input id="cols" type="number" min="2" max="30" value="6"></label>
+        <label>Rows <input id="rows" type="number" min="2" max="30" value="6"></label>
+        <button id="resize">New size</button>
+      </div>
+      <p class="hint" id="hint">Click or drag near a cell edge to toggle a wall.</p>
+      <div class="controls">
+        <button id="solve" class="primary">Solve</button>
+        <button id="run">▶ Run</button>
+        <button id="step">▸ Step</button>
+        <button id="pause">Ⅱ Pause</button>
+        <button id="reset">↻ Reset robot</button>
+      </div>
+      <div class="secondary">
+        <button id="preset">Load preset</button><button id="clear">Clear walls</button>
+        <label>Speed <input id="speed" type="range" min="1" max="10" value="4"></label>
+      </div>
+      <p id="status" role="status" aria-live="polite">Loading world…</p>
+    </section>
+    <aside class="side">
+      <section class="card dp-panel">
+        <div class="dp-heading">
+          <h2>DP table</h2>
+          <div class="cost-badge" title="Minimum move cost"><small>Min. cost</small><strong id="cost">—</strong></div>
+        </div>
+        <div class="layer-control">
+          <label class="layer-label" for="layer">Layer <strong id="layer-value">—</strong></label>
+          <input id="layer" type="range" min="0" max="0" value="0" disabled>
+        </div>
+        <div id="table-wrap" class="table-wrap"><p class="empty">Solve a world to inspect its costs.</p></div>
+        <p class="dp-note">Values show moves from the start. ∞ means unreachable.</p>
+      </section>
+    </aside>
+    </div>
+  </main>
+</body>
+</html>
